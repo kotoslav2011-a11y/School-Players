@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Players</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">SCHOOL<span>PLAYERS</span></h2>
+
+    <nav>
+        <button class="nav-btn active" data-page="home">⌂ Головна</button>
+        <button class="nav-btn" data-page="players">♟ Гравці</button>
+        <button class="nav-btn" data-page="ranking">🏆 Рейтинг</button>
+        <button class="nav-btn" data-page="rooms">🎮 Кімнати</button>
+        <button class="nav-btn" data-page="messages">✉ Повідомлення</button>
+        <button class="nav-btn" data-page="profile">👤 Мій профіль</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        SCHOOL GAMING COMMUNITY
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1 id="page-title">Головна</h1>
+            <p>Твоя шкільна ігрова спільнота</p>
+        </div>
+        <div class="user-badge">🎮 PLAYER</div>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="welcome">
+            <h1>Ласкаво просимо до School Players!</h1>
+            <p>Знайомся з гравцями своєї школи, створюй кімнати та піднімайся в рейтингу.</p>
+            <button class="primary-btn" onclick="showPage('players')">
+                Знайти гравців
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>👥</span>
+                <h2 id="total-players">0</h2>
+                <p>Гравців</p>
+            </div>
+            <div class="stat-card">
+                <span>🎮</span>
+                <h2 id="total-rooms">0</h2>
+                <p>Кімнат</p>
+            </div>
+            <div class="stat-card">
+                <span>🏆</span>
+                <h2 id="top-player">—</h2>
+                <p>Лідер рейтингу</p>
+            </div>
+        </div>
+
+        <h2>Топ гравців</h2>
+        <div id="home-ranking" class="players-grid"></div>
+    </section>
+
+    <section id="players" class="page">
+        <div class="section-heading">
+            <h2>Гравці школи</h2>
+            <button class="primary-btn" onclick="openUserForm()">+ Створити профіль</button>
+        </div>
+
+        <input id="player-search" class="search"
+               placeholder="Пошук гравця..." oninput="renderPlayers()">
+
+        <div id="players-list" class="players-grid"></div>
+
+        <div id="user-form" class="form-card hidden">
+            <h2>Новий профіль</h2>
+            <input id="new-username" placeholder="Логін">
+            <input id="new-name" placeholder="Ім'я гравця">
+            <input id="new-class" placeholder="Клас (наприклад, 10-А)">
+            <input id="new-avatar" placeholder="Посилання на аватарку">
+            <textarea id="new-description" placeholder="Розкажи про себе..."></textarea>
+            <button class="primary-btn" onclick="createUser()">Зберегти</button>
+            <button class="secondary-btn" onclick="closeUserForm()">Скасувати</button>
+        </div>
+
+        <div id="profile-details" class="form-card hidden"></div>
+    </section>
+
+    <section id="ranking" class="page">
+        <h2>🏆 Рейтинг гравців</h2>
+        <p class="muted">Хто найкращий гравець нашої школи?</p>
+        <div id="ranking-list"></div>
+    </section>
+
+    <section id="rooms" class="page">
+        <div class="section-heading">
+            <h2>Ігрові кімнати</h2>
+            <button class="primary-btn" onclick="openRoomForm()">+ Створити кімнату</button>
+        </div>
+
+        <div id="room-form" class="form-card hidden">
+            <input id="room-name" placeholder="Назва кімнати">
+            <input id="room-game" placeholder="Гра (Minecraft, CS2...)">
+            <textarea id="room-description" placeholder="Опис кімнати"></textarea>
+            <input id="room-owner" type="number" placeholder="ID власника профілю">
+            <button class="primary-btn" onclick="createRoom()">Створити</button>
+            <button class="secondary-btn" onclick="closeRoomForm()">Скасувати</button>
+        </div>
+
+        <div id="rooms-list" class="players-grid"></div>
+    </section>
+
+    <section id="messages" class="page">
+        <h2>Повідомлення</h2>
+        <div class="form-card">
+            <p class="muted">Тестовий інтерфейс відправлення повідомлень.</p>
+            <input id="sender-id" type="number" placeholder="Твій ID">
+            <input id="receiver-id" type="number" placeholder="ID отримувача">
+            <textarea id="message-content" placeholder="Напиши повідомлення..."></textarea>
+            <button class="primary-btn" onclick="sendMessage()">Відправити</button>
+            <div id="messages-list"></div>
+        </div>
+    </section>
+
+    <section id="profile" class="page">
+        <h2>Мій профіль</h2>
+        <div class="form-card">
+            <p>Щоб переглянути профіль, введи свій ID.</p>
+            <input id="my-profile-id" type="number" placeholder="ID гравця">
+            <button class="primary-btn" onclick="showMyProfile()">Відкрити</button>
+            <div id="my-profile-details"></div>
+        </div>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

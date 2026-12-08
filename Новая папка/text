@@ -1,0 +1,32 @@
+
+school-players/
+├── pom.xml
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── ua/
+│       │       └── schoolplayers/
+│       │           ├── SchoolPlayersApplication.java
+│       │           ├── config/
+│       │           │   └── SecurityConfig.java
+│       │           ├── user/
+│       │           │   ├── User.java
+│       │           │   ├── UserRepository.java
+│       │           │   └── UserController.java
+│       │           ├── game/
+│       │           │   ├── Game.java
+│       │           │   └── GameRepository.java
+│       │           ├── room/
+│       │           │   ├── Room.java
+│       │           │   ├── RoomRepository.java
+│       │           │   └── RoomController.java
+│       │           └── message/
+│       │               ├── Message.java
+│       │               ├── MessageRepository.java
+│       │               └── MessageController.java
+│       └── resources/
+│           ├── application.properties
+│           └── static/
+│               ├── index.html
+│               ├── style.css
+│               └── app.js
